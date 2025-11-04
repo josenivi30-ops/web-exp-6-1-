@@ -1,0 +1,32 @@
+$(document).ready(function() {
+  $("#calculate").click(function() {
+    let amount = parseFloat($("#amount").val());
+    let rent = parseFloat($("#rent").val());
+    let accessories = parseFloat($("#accessories").val());
+    let emergency = parseFloat($("#emergency").val());
+    let saving = parseFloat($("#saving").val());
+
+    if (isNaN(amount) || amount <= 0) {
+      alert("Please enter a valid amount!");
+      return;
+    }
+
+    let totalPercentage = rent + accessories + emergency + saving;
+
+    if (totalPercentage !== 100) {
+      alert("The total percentage must equal 100%!");
+      return;
+    }
+
+    let rentValue = (amount * rent) / 100;
+    let accessoriesValue = (amount * accessories) / 100;
+    let emergencyValue = (amount * emergency) / 100;
+    let savingValue = (amount * saving) / 100;
+
+
+    $("#rentValue").text(rentValue.toFixed(2));
+    $("#accessoriesValue").text(accessoriesValue.toFixed(2));
+    $("#emergencyValue").text(emergencyValue.toFixed(2));
+    $("#savingValue").text(savingValue.toFixed(2));
+  });
+});

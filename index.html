@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Calculator App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+
+    h2 {
+      text-align: center;
+      color: #0078d7;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #0078d7;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 16px;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>💰 Budget Calculator</h2>
+
+    <label>Enter Amount that you want to Manage:</label>
+    <input type="number" id="amount" placeholder="Enter total amount">
+
+    <label>Room Rent (%)</label>
+    <input type="number" id="rent" placeholder="Enter %">
+
+    <label>Accessories (%)</label>
+    <input type="number" id="accessories" placeholder="Enter %">
+
+    <label>Emergency (%)</label>
+    <input type="number" id="emergency" placeholder="Enter %">
+
+    <label>Saving (%)</label>
+    <input type="number" id="saving" placeholder="Enter %">
+
+    <button onclick="evaluateBudget()">Evaluate My Money</button>
+
+    <div class="result">
+      <p>Room Rent: Rs.<span id="rentResult">0.00</span></p>
+      <p>Accessories: Rs.<span id="accessoriesResult">0.00</span></p>
+      <p>Emergency: Rs.<span id="emergencyResult">0.00</span></p>
+      <p>Saving: Rs.<span id="savingResult">0.00</span></p>
+      <p><strong>Remaining Balance: Rs.<span id="remaining">0.00</span></strong></p>
+    </div>
+  </div>
+
+  <script>
+    function evaluateBudget() {
+      let total = parseFloat(document.getElementById("amount").value);
+      let rent = parseFloat(document.getElementById("rent").value) || 0;
+      let accessories = parseFloat(document.getElementById("accessories").value) || 0;
+      let emergency = parseFloat(document.getElementById("emergency").value) || 0;
+      let saving = parseFloat(document.getElementById("saving").value) || 0;
+
+      let totalPercent = rent + accessories + emergency + saving;
+      
+      if (totalPercent > 100) {
+        alert("⚠️ Total percentage cannot exceed 100%");
+        return;
+      }
+
+      let rentAmt = (total * rent) / 100;
+      let accessoriesAmt = (total * accessories) / 100;
+      let emergencyAmt = (total * emergency) / 100;
+      let savingAmt = (total * saving) / 100;
+
+      let remainingAmt = total - (rentAmt + accessoriesAmt + emergencyAmt + savingAmt);
+
+      document.getElementById("rentResult").textContent = rentAmt.toFixed(2);
+      document.getElementById("accessoriesResult").textContent = accessoriesAmt.toFixed(2);
+      document.getElementById("emergencyResult").textContent = emergencyAmt.toFixed(2);
+      document.getElementById("savingResult").textContent = savingAmt.toFixed(2);
+      document.getElementById("remaining").textContent = remainingAmt.toFixed(2);
+    }
+  </script>
+</body>
+</html>
